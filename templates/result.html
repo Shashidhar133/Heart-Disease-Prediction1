@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Prediction Result</title>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+
+            margin: 0;
+
+            padding: 30px;
+
+            font-family: Arial, sans-serif;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #fff5f5,
+                    #f2f6fa
+                );
+
+        }
+
+        .container {
+
+            max-width: 650px;
+
+            margin: 80px auto;
+
+            padding: 40px;
+
+            text-align: center;
+
+            background: white;
+
+            border-radius: 20px;
+
+            box-shadow:
+                0 10px 30px
+                rgba(0, 0, 0, 0.12);
+
+        }
+
+        h1 {
+
+            color: #c62828;
+
+            margin-bottom: 30px;
+
+        }
+
+        .result {
+
+            padding: 25px;
+
+            border-radius: 15px;
+
+            margin-bottom: 25px;
+
+        }
+
+        .positive {
+
+            background: #ffebee;
+
+            color: #b71c1c;
+
+        }
+
+        .negative {
+
+            background: #e8f5e9;
+
+            color: #1b5e20;
+
+        }
+
+        .result h2 {
+
+            margin-top: 0;
+
+        }
+
+        .probability {
+
+            font-size: 18px;
+
+            margin-top: 15px;
+
+        }
+
+        .button {
+
+            display: inline-block;
+
+            padding: 13px 25px;
+
+            background: #c62828;
+
+            color: white;
+
+            text-decoration: none;
+
+            border-radius: 8px;
+
+            font-weight: bold;
+
+        }
+
+        .button:hover {
+
+            background: #8e0000;
+
+        }
+
+        .warning {
+
+            margin-top: 25px;
+
+            font-size: 13px;
+
+            color: #666;
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+    <h1>❤️ Prediction Result</h1>
+
+
+    {% if result == 1 %}
+
+        <div class="result positive">
+
+            <h2>
+                ⚠️ {{ prediction }}
+            </h2>
+
+            {% if probability != None %}
+
+                <div class="probability">
+
+                    Model probability:
+                    <strong>
+                        {{ probability }}%
+                    </strong>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+    {% else %}
+
+        <div class="result negative">
+
+            <h2>
+                ✅ {{ prediction }}
+            </h2>
+
+            {% if probability != None %}
+
+                <div class="probability">
+
+                    Model probability:
+                    <strong>
+                        {{ probability }}%
+                    </strong>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    {% endif %}
+
+
+    <a
+        href="/"
+        class="button"
+    >
+        ← Check Another Patient
+    </a>
+
+
+    <div class="warning">
+
+        ⚠️ This prediction is for educational purposes only
+        and should not be used as a medical diagnosis.
+
+    </div>
+
+
+</div>
+
+
+</body>
+
+</html>

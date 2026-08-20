@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Heart Disease Prediction</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(
+                135deg,
+                #fff5f5,
+                #f5f7fa
+            );
+            color: #333;
+        }
+
+        nav {
+            background: #c62828;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: white;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        .hero {
+            min-height: 75vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .heart {
+            font-size: 75px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 48px;
+            color: #b71c1c;
+            margin: 10px 0;
+        }
+
+        .subtitle {
+            font-size: 20px;
+            line-height: 1.6;
+            color: #666;
+            margin-bottom: 35px;
+        }
+
+        .button {
+            display: inline-block;
+            background: #c62828;
+            color: white;
+            text-decoration: none;
+            padding: 16px 32px;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .button:hover {
+            background: #8e0000;
+            transform: translateY(-2px);
+        }
+
+        .features {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            padding: 40px 8%;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: white;
+            width: 280px;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow:
+                0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .card h3 {
+            color: #c62828;
+        }
+
+        .card p {
+            color: #666;
+            line-height: 1.5;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #777;
+            font-size: 14px;
+        }
+
+        @media (max-width: 700px) {
+
+            h1 {
+                font-size: 36px;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            nav a {
+                margin: 0 8px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<nav>
+
+    <div class="logo">
+        ❤️ HeartPredict
+    </div>
+
+    <div>
+
+        <a href="/">
+            Home
+        </a>
+
+        <a href="/predict/">
+            Predict
+        </a>
+
+    </div>
+
+</nav>
+
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="heart">
+            ❤️
+        </div>
+
+        <h1>
+            Heart Disease Prediction
+        </h1>
+
+        <p class="subtitle">
+
+            A machine-learning powered web application
+            that analyzes patient health parameters and
+            generates a heart disease prediction.
+
+        </p>
+
+        <a
+            href="/predict/"
+            class="button"
+        >
+            🔍 Start Prediction
+        </a>
+
+    </div>
+
+</section>
+
+
+<section class="features">
+
+
+    <div class="card">
+
+        <h3>
+            🤖 Machine Learning
+        </h3>
+
+        <p>
+            Uses a trained machine-learning model
+            to analyze the provided health information.
+        </p>
+
+    </div>
+
+
+    <div class="card">
+
+        <h3>
+            📊 Health Parameters
+        </h3>
+
+        <p>
+            Uses parameters such as age, blood pressure,
+            cholesterol, heart rate and other clinical
+            attributes.
+        </p>
+
+    </div>
+
+
+    <div class="card">
+
+        <h3>
+            ⚡ Fast Prediction
+        </h3>
+
+        <p>
+            Submit the patient information and receive
+            the model prediction immediately.
+        </p>
+
+    </div>
+
+
+</section>
+
+
+<footer>
+
+    ⚠️ Educational project only.
+    This application is not a medical diagnostic tool.
+
+</footer>
+
+
+</body>
+
+</html>

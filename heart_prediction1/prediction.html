@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Heart Disease Prediction</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+
+            margin: 0;
+
+            padding: 30px;
+
+            font-family: Arial, sans-serif;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #fff5f5,
+                    #f2f6fa
+                );
+
+        }
+
+        .container {
+
+            width: 100%;
+
+            max-width: 750px;
+
+            margin: auto;
+
+            background: white;
+
+            padding: 35px;
+
+            border-radius: 18px;
+
+            box-shadow:
+                0 10px 30px
+                rgba(0, 0, 0, 0.12);
+
+        }
+
+        h1 {
+
+            text-align: center;
+
+            color: #c62828;
+
+            margin-bottom: 10px;
+
+        }
+
+        .subtitle {
+
+            text-align: center;
+
+            color: #666;
+
+            margin-bottom: 30px;
+
+        }
+
+        .error {
+
+            background: #ffebee;
+
+            color: #b71c1c;
+
+            padding: 12px;
+
+            border-radius: 8px;
+
+            margin-bottom: 20px;
+
+        }
+
+        .form-group {
+
+            margin-bottom: 18px;
+
+        }
+
+        label {
+
+            display: block;
+
+            font-weight: bold;
+
+            margin-bottom: 7px;
+
+            color: #333;
+
+        }
+
+        input {
+
+            width: 100%;
+
+            padding: 12px;
+
+            border: 1px solid #ccc;
+
+            border-radius: 8px;
+
+            font-size: 15px;
+
+        }
+
+        input:focus {
+
+            outline: none;
+
+            border-color: #c62828;
+
+        }
+
+        button {
+
+            width: 100%;
+
+            padding: 14px;
+
+            margin-top: 10px;
+
+            background: #c62828;
+
+            color: white;
+
+            border: none;
+
+            border-radius: 9px;
+
+            font-size: 17px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+        }
+
+        button:hover {
+
+            background: #8e0000;
+
+        }
+
+        .note {
+
+            margin-top: 20px;
+
+            padding: 12px;
+
+            background: #fff8e1;
+
+            border-radius: 8px;
+
+            color: #6d4c41;
+
+            font-size: 13px;
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+    <h1>❤️ Heart Disease Prediction</h1>
+
+    <div class="subtitle">
+        Enter patient information to generate an ML prediction
+    </div>
+
+
+    {% if error %}
+
+        <div class="error">
+            {{ error }}
+        </div>
+
+    {% endif %}
+
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+
+        <div class="form-group">
+
+            <label>Age</label>
+
+            <input
+                type="number"
+                name="age"
+                min="1"
+                max="120"
+                required
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                Sex
+                (1 = Male, 0 = Female)
+            </label>
+
+            <input
+                type="number"
+                name="sex"
+                min="0"
+                max="1"
+                required
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                Chest Pain Type
+                (0 - 3)
+            </label>
+
+            <input
+                type="number"
+                name="cp"
+                min="0"
+                max="3"
+                required
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>Resting Blood Pressure</label>
+
+            <input
+                type="number"
+                name="trestbps"
+                min="50"
+                max="250"
+                required
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>Cholesterol</label>
+
+            <input
+                type="number"
+                name="chol"
+                min="50"
+                max="700"
+                required
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                Fasting Blood Sugar
+                (1 = True, 0 = False)
+            </label>
+
+            <input
+                type="number"
+                name="fbs"
+                min="0"
+                max="1"
+                required
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                Resting ECG
+                (0 - 2)
+            </label>
+
+            <input
+                type="number"
+                name="restecg"
+                min="0"
+                max="2"
+                required
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>Maximum Heart Rate</label>
+
+            <input
+                type="number"
+                name="thalach"
+                min="50"
+                max="250"
+                required
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                Exercise Induced Angina
+                (1 = Yes, 0 = No)
+            </label>
+
+            <input
+                type="number"
+                name="exang"
+                min="0"
+                max="1"
+                required
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>Oldpeak</label>
+
+            <input
+                type="number"
+                name="oldpeak"
+                step="0.1"
+                min="0"
+                max="10"
+                required
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                Slope
+                (0 - 2)
+            </label>
+
+            <input
+                type="number"
+                name="slope"
+                min="0"
+                max="2"
+                required
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                CA
+                (0 - 4)
+            </label>
+
+            <input
+                type="number"
+                name="ca"
+                min="0"
+                max="4"
+                required
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                Thal
+                (0 - 3)
+            </label>
+
+            <input
+                type="number"
+                name="thal"
+                min="0"
+                max="3"
+                required
+            >
+
+        </div>
+
+
+        <button type="submit">
+
+            Predict Heart Disease
+
+        </button>
+
+
+    </form>
+
+
+    <div class="note">
+
+        ⚠️ This application is an educational machine-learning
+        project and is not a medical diagnosis.
+
+    </div>
+
+
+</div>
+
+
+</body>
+
+</html>
